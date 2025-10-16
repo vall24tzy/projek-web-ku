@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .navbar button {
+      background-color: #fff;
+      color: #007bff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .navbar button:hover {
+      background-color: #e6e6e6;
+    }
+
+    .content {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #333;
+      font-size: 28px;
+    }
+
+    .content p {
+      color: #555;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="content">
+    <h2>Selamat Datang!</h2>
+    <p id="usernameText"></p>
+  </div>
+
+  <script>
+    // Mengecek apakah user sudah login
+    const user = localStorage.getItem("user");
+
+    if (!user) {
+      alert("Silakan login terlebih dahulu!");
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("usernameText").innerText = "Anda login sebagai: " + user;
+    }
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("user");
+      alert("Anda telah logout!");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>
